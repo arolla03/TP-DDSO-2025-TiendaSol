@@ -1,0 +1,44 @@
+{
+  "name": "dds-repo-base",
+  "version": "1.0.0",
+  "main": "index.js",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "start:backend": "npm start --workspace=backend",
+    "dev:backend": "npm run dev --workspace=backend",
+    "start:frontend": "npm start --workspace=frontend",
+    "start:dev": "concurrently \"npm run dev:backend\" \"npm run start:frontend\"",
+    "lint": "eslint .",
+    "format": "prettier . --write",
+    "test": "NODE_OPTIONS=--experimental-vm-modules jest --testPathPatterns=unit",
+    "test:unit": "NODE_OPTIONS=--experimental-vm-modules jest --testPathPatterns=unit",
+    "test:integration": "NODE_OPTIONS=--experimental-vm-modules jest --testPathPatterns=integration"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "devDependencies": {
+    "@eslint/js": "^9.31.0",
+    "concurrently": "^9.2.0",
+    "eslint": "^9.31.0",
+    "eslint-plugin-react": "^7.37.5",
+    "globals": "^16.3.0",
+    "jest": "^27.5.1",
+    "prettier": "3.6.2"
+  },
+  "dependencies": {
+    "@jest/globals": "^30.2.0",
+    "animate.css": "^4.1.1",
+    "express": "^5.1.0",
+    "inversify": "^7.10.2",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.19.0",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.1",
+    "tsyringe": "^4.10.0",
+    "zod": "^4.1.11"
+  }
+}
