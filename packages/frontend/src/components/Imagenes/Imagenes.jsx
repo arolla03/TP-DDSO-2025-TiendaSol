@@ -9,9 +9,9 @@ export const obtenerUrlImagen = (rutaImagen) => {
     
    
     if (rutaImagen.startsWith('/uploads/')) {
-        return `https://ddsogrupo8-1-0.onrender.com${rutaImagen}`;
+        return `http://localhost:8000${rutaImagen}`;
     }
     
   
-    return `https://ddsogrupo8-1-0.onrender.com/uploads/${rutaImagen}`;
+    return `http://localhost:8000/uploads/${rutaImagen}`;
 };

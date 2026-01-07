@@ -51,7 +51,7 @@ export class ProductoRepository {
         return await this.model.findByIdAndUpdate(
             id,
             { $set: data },
-            { new: true }
+            { new: true } // Devuelve el documento actualizado
         ).lean();
     }
 

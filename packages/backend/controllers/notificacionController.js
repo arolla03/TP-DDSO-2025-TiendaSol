@@ -270,13 +270,13 @@ export class NotificacionController {
         try {
             console.log("HHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHHH");
             const data = this.schemas.cambiarEstado.parse({ ...req.params, ...req.body });
-
+            // --- INICIO DE DEBUG ---
             console.log("--- DEBUG /marcar-como-leida ---");
             console.log("ID de URL (usuarioId):", data.usuarioId);
             console.log("ID de Token (currentUserId):", req.user.id);
             console.log("Tipo de Usuario (userTipo):", req.user.tipo);
             console.log("¿IDs coinciden?", data.usuarioId === req.user.id);
-
+            // --- FIN DE DEBUG ---
             const notificacion = await this.notificacionService.cambiarEstado(
                 data.usuarioId, 
                 data.notificacionId, 

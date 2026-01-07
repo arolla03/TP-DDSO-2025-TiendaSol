@@ -25,7 +25,7 @@ describe("Pedido - Entidad de Dominio", () => {
             tieneStockValido: jest.fn().mockReturnValue(true)
         };
 
-
+        // Reiniciar contador estático
         Pedido.ultimoId = 0;
     });
 

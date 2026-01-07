@@ -200,79 +200,17 @@ const Navbar = () => {
 
         
         <div className="flex md:hidden items-center gap-2">
-          <div className="relative">
-            <button onClick={() => setShowUserMenu(!showUserMenu)}>
-              {isLoggedIn ? (
-                <div className="w-9 h-9 rounded-full bg-yellow-500 flex items-center justify-center border-2 border-yellow-600 text-white font-bold text-sm">
-                  {usuario.nombre?.[0] || "U"}
-                </div>
-              ) : (
-                <div className="w-9 h-9 rounded-full bg-gray-300 flex items-center justify-center border-2 border-gray-400">
-                  <User className="w-5 h-5 text-gray-600" />
-                </div>
-              )}
-            </button>
-            {showUserMenu && (
-              <div className="absolute right-0 mt-2 w-56 bg-white rounded-lg shadow-lg border border-amber-200 py-2 z-50">
-                {isLoggedIn ? (
-                  <>
-                    <div className="px-4 py-2 border-b border-gray-200">
-                      <p className="text-sm font-semibold">{usuario.nombre}</p>
-                      <p className="text-xs text-gray-500">{usuario.email}</p>
-                      <p className="text-xs text-gray-400 italic">{usuario.tipo}</p>
-                    </div>
-                      {usuario?.tipo === 'COMPRADOR' && (
-                          <Link
-                              to="/historial-compras"
-                              onClick={() => setShowUserMenu(false)}
-                              className="w-full px-4 py-2 text-left hover:bg-amber-50 flex items-center gap-2 transition-colors"
-                          >
-                              <History className="w-4 h-4" />
-                              <span>Historial de compras</span>
-                          </Link>
-                      )}
-
-                      {usuario?.tipo === 'VENDEDOR' && (
-                          <Link
-                              to="/historial-compras"
-                              onClick={() => setShowUserMenu(false)}
-                              className="w-full px-4 py-2 text-left hover:bg-amber-50 flex items-center gap-2 transition-colors"
-                          >
-                              <History className="w-4 h-4" />
-                              <span>Historial de ventas</span>
-                          </Link>
-                      )}
-                    <button
-                      onClick={() => { logout(); setShowUserMenu(false); }}
-                      className="w-full px-4 py-2 text-left hover:bg-amber-50 flex items-center gap-2 text-red-600 transition-colors"
-                    >
-                      <LogOut className="w-4 h-4" />
-                      <span>Cerrar sesión</span>
-                    </button>
-                  </>
-                ) : (
-                  <>
-                    <Link 
-                      to="/login" 
-                      onClick={() => setShowUserMenu(false)}
-                      className="w-full px-4 py-2 text-left hover:bg-amber-50 flex items-center gap-2 transition-colors"
-                    >
-                      <LogIn className="w-4 h-4" />
-                      <span>Iniciar sesión</span>
-                    </Link>
-                    <Link 
-                      to="/registro" 
-                      onClick={() => setShowUserMenu(false)}
-                      className="w-full px-4 py-2 text-left hover:bg-amber-50 flex items-center gap-2 transition-colors"
-                    >
-                      <UserPlus className="w-4 h-4" />
-                      <span>Registrarse</span>
-                    </Link>
-                  </>
-                )}
+          <button onClick={() => setShowUserMenu(!showUserMenu)}>
+            {isLoggedIn ? (
+              <div className="w-9 h-9 rounded-full bg-yellow-500 flex items-center justify-center border-2 border-yellow-600 text-white font-bold text-sm">
+                {usuario.nombre?.[0] || "U"}
+              </div>
+            ) : (
+              <div className="w-9 h-9 rounded-full bg-gray-300 flex items-center justify-center border-2 border-gray-400">
+                <User className="w-5 h-5 text-gray-600" />
               </div>
             )}
-          </div>
+          </button>
 
           
           {usuario?.tipo === 'VENDEDOR' && (

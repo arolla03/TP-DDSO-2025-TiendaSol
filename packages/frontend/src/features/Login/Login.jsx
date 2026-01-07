@@ -40,10 +40,6 @@ const Login = () => {
         });
     }
 
-    const esEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(campos.email.valor);
-
-    const correoVacio = campos.email.valor.trim() === "";
-
     const handleSubmit = async () => {
         if (loading) return;
         
@@ -135,9 +131,6 @@ const Login = () => {
                     disabled={loading}
                     autoComplete="email"
                 />
-                {!esEmail && !correoVacio && (
-                    <p className="text-red-500 text-sm mb-2">El correo ingresado no es válido.</p>
-                )}
 
                 <label className="block text-sm font-medium text-gray-700 mb-1">
                     Contraseña
@@ -159,7 +152,7 @@ const Login = () => {
                 />
 
                 <button 
-                    disabled={(!camposCompletos || !esEmail || loading)}
+                    disabled={!camposCompletos || loading}
                     type="button"
                     data-cy="login-submit"
                     onClick={handleSubmit}
@@ -167,7 +160,7 @@ const Login = () => {
                         font-semibold py-3 rounded-lg w-full transition-all duration-200 ease-in-out
                         flex items-center justify-center gap-2
                         ${
-                        (camposCompletos && esEmail && !loading)
+                            camposCompletos && !loading
                                 ? "bg-yellow-500 hover:bg-yellow-600 text-white hover:shadow-lg transform hover:scale-[1.02]"
                                 : "bg-gray-300 text-gray-500 cursor-not-allowed"
                         }

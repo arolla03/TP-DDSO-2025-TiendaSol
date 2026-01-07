@@ -17,7 +17,7 @@ export const priceQuerySchema = z.object({
     moneda: z.enum(["PESO_ARG", "DOLAR_USA", "REAL"]).optional(),
 })
     .superRefine((data, ctx) => {
-
+        // Solo aplicamos la validación si ambos valores están definidos y son números
         if (data.minPrice !== undefined && data.maxPrice !== undefined) {
             if (data.minPrice > data.maxPrice) {
                 throw new ErrorFiltradoPrecioIncorrecto(data.minPrice, data.maxPrice);

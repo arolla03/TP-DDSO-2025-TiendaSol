@@ -9,7 +9,7 @@ export const validarPatchComprador = (req, res, next) => {
         return next();
     }
 
-
+    // Si es comprador, verificamos que solo pueda modificar el stock y las u. vendidas
     if (tipo === TipoUsuario.COMPRADOR) {
         const bodyKeys = Object.keys(req.body);
         const camposPermitidos = ['id', 'cantidadVendida'];

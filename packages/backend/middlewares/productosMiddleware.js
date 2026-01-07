@@ -11,6 +11,9 @@ export function ProductoErrorHandler(err, _req, res, _next){
         res.status(404).json({ id: err.id, message: err.message });
         return;
     }
+    // 409: conflict -> Indica que no se pudo procesar la solicitud porque el 
+    // estado actual del recurso (el stock disponible) no es compatible con la 
+    // solicitud (la cantidad pedida).
     if (err.constructor.name == ErrorProductoNoDisponible.name) {
         res.status(409).json({ id: err.id, message: err.message });
         return;

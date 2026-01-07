@@ -47,23 +47,7 @@ const [err, setError] = useState(null);
         });
     }
 
-    const tieneTipo = campos.tipo.valor !== ""
-
-    const esEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(campos.email.valor);
-
-    const correoVacio = campos.email.valor.trim() === "";
-
-    const telefonoValido = (campos.telefono.valor.trim() === "") || /^[+\d]?(?:[\d\s-]{6,15})$/.test(campos.telefono.valor);
-
     const passwordsCoinciden = campos.password.valor === campos.repetirPassword.valor;
-
-    const botonDeshabilitado =
-        !camposCompletos ||
-        !tieneTipo ||
-        !esEmail ||
-        !telefonoValido ||
-        !passwordsCoinciden ||
-        loading;
 
     const handleSubmit = async (event) => {
         event.preventDefault();
@@ -73,21 +57,8 @@ const [err, setError] = useState(null);
         setLoading(true);
         setError(null);
 
-        if (!tieneTipo) {
-            setError("Debes seleccionar un tipo de usuario.");
-            return;
-        }
-
-        if (!esEmail) {
-            setError("El correo electrónico ingresado no es válido.")
-        }
-
-        if (!telefonoValido) {
-            setError("El número telefónico ingresado no es válido.")
-        }
-
         if (!passwordsCoinciden) {
-            setError("Las contraseñas no coinciden.");
+            setError("Las contraseñas no coinciden");
             return;
         }
 
@@ -203,9 +174,6 @@ const [err, setError] = useState(null);
               placeholder="ejemplo@correo.com"
               required
             />
-            {!esEmail && !correoVacio && (
-                <p className="text-red-500 text-sm mb-2">El correo ingresado no es válido.</p>
-            )}
             <label className="block text-sm font-medium text-gray-700 mb-1">
                 Número de Teléfono
             </label>
@@ -217,9 +185,6 @@ const [err, setError] = useState(null);
                 placeholder="+54"
                 pattern="\+?\d{10,15}"
             />
-            {!telefonoValido && (
-                <p className="text-red-500 text-sm mb-2">El número telefónico ingresado no es válido.</p>
-            )}
 
             <label className="block text-sm font-medium text-gray-700 mb-1">
                 Contraseña
@@ -244,17 +209,17 @@ const [err, setError] = useState(null);
                 required
             />
             {!passwordsCoinciden && campos.repetirPassword.valor.length > 0 && (
-              <p className="text-red-500 text-sm mb-2">Las contraseñas no coinciden.</p>
+              <p className="text-red-500 text-sm mb-2">Las contraseñas no coinciden</p>
             )}
 
-            <button disabled={botonDeshabilitado}
+            <button disabled={!camposCompletos || !passwordsCoinciden || loading}
               type="submit"
               className={`
                 font-semibold py-2 rounded-lg w-4/5 mx-auto block transition-colors duration-200 ease-in-out
                 ${
-                  botonDeshabilitado
-                    ? "bg-gray-300 text-gray-500 cursor-not-allowed"
-                    : "bg-yellow-500 hover:bg-yellow-600 text-white"
+                  camposCompletos && passwordsCoinciden || !loading
+                    ? "bg-yellow-500 hover:bg-yellow-600 text-white"
+                    : "bg-gray-300 text-gray-500 cursor-not-allowed"
                 }
               `}
             >

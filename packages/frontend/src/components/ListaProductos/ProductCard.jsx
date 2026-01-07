@@ -1,4 +1,4 @@
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { useEffect, useRef, useState } from "react";
 import { useCarrito } from "../../context/CarritoContext.jsx";
 import { useUsuario } from "../../context/UsuarioContext.js";
@@ -11,7 +11,6 @@ import { borrarProducto } from "../../services/Producto.service.js";
 
 const ProductCard = ({ producto, onProductoEliminado }) => {
   const { usuario } = useUsuario();
-  const navigate = useNavigate();
   const [imagenCargando, setImagenCargando] = useState(true);
   const [cargando, setCargando] = useState(false);
   const [eliminando, setEliminando] = useState(false);
@@ -31,7 +30,6 @@ const ProductCard = ({ producto, onProductoEliminado }) => {
   const estaDeshabilitado = cargando || sinStock;
   const esVendedor = usuario?.tipo === "VENDEDOR";
   const esMiProducto = esVendedor && producto.vendedor?._id === usuario.id;
-  const usuarioLogueado = !!usuario;
 
   useEffect(() => {
     setImagenCargando(true);
@@ -67,31 +65,6 @@ const ProductCard = ({ producto, onProductoEliminado }) => {
     }, 500); 
   };
 
-  const handleClickAgregarCarrito = async (e) => {
-    e.stopPropagation();
-
-    if (!usuarioLogueado) {
-      const resultado = await Swal.fire({
-        title: 'Debes iniciar sesión',
-        text: 'Para agregar productos al carrito necesitas iniciar sesión',
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonColor: '#EAB308',
-        cancelButtonColor: '#6B7280',
-        confirmButtonText: 'Iniciar sesión',
-        cancelButtonText: 'Cancelar'
-      });
-
-      if (resultado.isConfirmed) {
-        navigate('/login');
-      }
-      return;
-    }
-
-    handleAgregar(e);
-    handleContinuarCompra();
-  };
-
   const handleEliminar = async (e) => {
     e.preventDefault();
     e.stopPropagation();
@@ -101,7 +74,7 @@ const ProductCard = ({ producto, onProductoEliminado }) => {
       text: `¿Estás seguro de que deseas eliminar "${producto.titulo}"? Esta acción no se puede deshacer.`,
       icon: 'warning',
       showCancelButton: true,
-      confirmButtonColor: '#EAB308',
+      confirmButtonColor: '#EF4444',
       cancelButtonColor: '#6B7280',
       confirmButtonText: 'Sí, eliminar',
       cancelButtonText: 'Cancelar'
@@ -209,7 +182,10 @@ const ProductCard = ({ producto, onProductoEliminado }) => {
           <button 
             className="btn w-full bg-yellow-400 text-white py-2 px-4 sm:py-3 rounded-lg hover:bg-yellow-500 text-sm sm:text-base disabled:bg-gray-400 
             disabled:cursor-not-allowed flex items-center justify-center gap-2" 
-            onClick={handleClickAgregarCarrito}
+            onClick={(e) => {
+              handleAgregar(e);
+              handleContinuarCompra();
+            }}
             disabled={estaDeshabilitado}
           >
             {cargando ? (

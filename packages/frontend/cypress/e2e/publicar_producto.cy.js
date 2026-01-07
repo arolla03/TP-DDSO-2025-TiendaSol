@@ -3,16 +3,16 @@ describe("Flujo de Publicar Producto (E2E)", () => {
 
         const titulo = `Producto de Prueba ${Date.now()}`;
 
-        cy.intercept('POST', 'https://ddsogrupo8-1-0.onrender.com/productos').as('publicarProducto');
+        cy.intercept('POST', 'http://localhost:8000/productos').as('publicarProducto');
 
-        cy.visit("https://dashing-sunshine-50a609.netlify.app/login");
+        cy.visit("http://localhost:3000/login");
         cy.get('[placeholder="ejemplo@correo.com"]').type("vendedor@test.com");
         cy.get('[placeholder="Tu contraseña"]').type("password123");
         cy.get('[data-cy="login-submit"]').click();
 
         cy.get('.swal2-confirm').click();
 
-        cy.url().should("eq", "https://dashing-sunshine-50a609.netlify.app/");
+        cy.url().should("eq", "http://localhost:3000/");
 
         cy.get('[data-cy="publicar-link-navbar"]')
             .should("be.visible")

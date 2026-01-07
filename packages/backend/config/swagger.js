@@ -11,7 +11,7 @@ const options = {
         },
         servers: [
             {
-                url: "https://ddsogrupo8-1-0.onrender.com",
+                url: "http://localhost:8000",
                 description: "Servidor de Render",
             },
         ],
@@ -23,5 +23,5 @@ export const swaggerSpec = swaggerJsdoc(options);
 
 export const swaggerDocs = (app) => {
     app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
-    console.log("📘 Swagger doc en https://ddsogrupo8-1-0.onrender.com");
+    console.log("📘 Swagger doc en http://localhost:8000");
 };

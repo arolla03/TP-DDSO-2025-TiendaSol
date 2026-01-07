@@ -72,7 +72,7 @@ export class PedidoController {
         };
     }
 
-
+    //TODO: NO SE USAN LOS ESQUEMAS PARA VALIDAR LOS DATOS QUE VIENEN EN TODOS LOS METODOS
 
     /**
      * @swagger
@@ -542,7 +542,7 @@ export class PedidoController {
      *         description: Pedido no encontrado.
      *       500:
      *         description: Error interno del servidor.
-     */
+     */ //TODO: ESTE ESTA RARO MIRAR, TENIA LA MISMA DOCU DE OBTENER HISTORIAL DE ESTADOS
     async actualizarEstadoPedido(req, res, next) {
         try {
             const { id } = req.params;

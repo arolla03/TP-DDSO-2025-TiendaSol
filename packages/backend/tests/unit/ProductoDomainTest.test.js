@@ -106,7 +106,8 @@ describe("Variaciones de stock del producto", () => {
     })
 
     test("Un producto inactivo con stock 0 se activa cuando se aumenta su stock", () => {
-        /
+        // Reducimos primero el stock porque, según nuestra regla de negocio, 
+        // un producto no puede crearse con stock = 0.
         productoStock.reducirStock(productoStock.stockDisponible());
         expect(productoStock.estaActivo()).toBe(false);
         expect(productoStock.stockDisponible()).toBe(0);

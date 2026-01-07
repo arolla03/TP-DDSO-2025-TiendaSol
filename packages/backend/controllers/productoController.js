@@ -92,7 +92,7 @@ export class ProductoController {
             const {ordenarPor = 'precio', ordenamiento = 'asc'} = req.query;
             const filtros = {};
             if (req.query.nombreVendedor) filtros.nombreVendedor = {$regex: req.query.nombreVendedor, $options: "i"};
-
+            // regex -> para que me permita encontrar casos en los que se le pasa parte del nombre
             if (req.query.nombreProducto) filtros.titulo = {$regex: req.query.nombreProducto, $options: "i"};
 
             if (req.query.vendedor) filtros.vendedor = req.query.vendedor;
@@ -135,7 +135,7 @@ export class ProductoController {
     }
 
 
-
+    // Preguntar si está bien buscar un producto en específico con filtros
     /**
      * @swagger
      * /productos/{id}:

@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const apiClient = axios.create({
-    baseURL: 'https://ddsogrupo8-1-0.onrender.com',
+    baseURL: 'http://localhost:8000/',
     timeout: 5000,
     headers: {
         'Content-Type': 'application/json'

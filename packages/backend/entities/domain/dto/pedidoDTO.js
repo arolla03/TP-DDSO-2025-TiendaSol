@@ -1,4 +1,4 @@
-
+// entities/domain/dto/pedidoDTO.js
 import { ItemPedidoDTO } from "./itemPedidoDTO.js";
 
 export class PedidoDTO {

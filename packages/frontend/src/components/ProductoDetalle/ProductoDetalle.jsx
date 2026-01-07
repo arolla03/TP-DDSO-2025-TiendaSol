@@ -1,16 +1,13 @@
 import React, { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { useUsuario } from "../../context/UsuarioContext.js";
 import { obtenerUrlImagen } from "../Imagenes/Imagenes.jsx";
 import obtenerSimbolo from "../SelectorSimbolosMoneda/SelectorSimbolosMoneda.jsx";
 import { Volume2, VolumeX } from "lucide-react";
 import { useCarrito } from "../../context/CarritoContext.jsx";
-import Swal from 'sweetalert2';
-import 'sweetalert2/dist/sweetalert2.css';
+
 
 const ProductoDetalle = ({ producto, onAgregar, agregando = false }) => {
   const { usuario } = useUsuario();
-  const navigate = useNavigate();
   const [indexActual, setIndexActual] = useState(0);
   const [cantidad, setCantidad] = useState(1);
   const [imagenCargando, setImagenCargando] = useState(true);
@@ -19,7 +16,6 @@ const ProductoDetalle = ({ producto, onAgregar, agregando = false }) => {
   const imgRef = useRef(null);
 
   const esVendedor = usuario?.tipo === "VENDEDOR";
-  const usuarioLogueado = !!usuario;
 
   const totalFotos = producto.fotos.length;
   const fotoPrincipal =
@@ -31,6 +27,8 @@ const ProductoDetalle = ({ producto, onAgregar, agregando = false }) => {
     setIndexActual((prev) => (prev + 1) % totalFotos);
   const handleAnterior = () =>
     setIndexActual((prev) => (prev - 1 + totalFotos) % totalFotos);
+
+
 
   const handleImageCargado = () => setImagenCargando(false);
   
@@ -88,29 +86,6 @@ const ProductoDetalle = ({ producto, onAgregar, agregando = false }) => {
       setCantidad(1);
     }
   }, [stockDisponibleActual]);
-
-  const handleClickAgregarCarrito = async () => {
-
-    if (!usuarioLogueado) {
-      const resultado = await Swal.fire({
-        title: 'Debes iniciar sesión',
-        text: 'Para agregar productos al carrito necesitas iniciar sesión',
-        icon: 'warning',
-        showCancelButton: true,
-        confirmButtonColor: '#EAB308',
-        cancelButtonColor: '#6B7280',
-        confirmButtonText: 'Iniciar sesión',
-        cancelButtonText: 'Cancelar'
-      });
-
-      if (resultado.isConfirmed) {
-        navigate('/login');
-      }
-      return;
-    }
-
-    onAgregar(cantidad);
-  };
 
   return (
     <>
@@ -201,7 +176,7 @@ const ProductoDetalle = ({ producto, onAgregar, agregando = false }) => {
                 </div>
 
                 <button
-                  onClick={handleClickAgregarCarrito}
+                  onClick={() => onAgregar(cantidad)}
                   disabled={estaDeshabilitado}
                   className="w-full mt-4 px-6 py-3 bg-yellow-600 hover:bg-yellow-700 text-white font-bold rounded-lg transition disabled:bg-gray-400 disabled:cursor-not-allowed flex items-center justify-center gap-2"
                 >

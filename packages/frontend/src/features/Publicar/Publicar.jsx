@@ -115,7 +115,7 @@ const Publicar = () => {
                 formDataToSend.append('fotos', file);
             });
 
-            const response = await fetch('https://ddsogrupo8-1-0.onrender.com/productos', {
+            const response = await fetch('http://localhost:8000/productos', {
                 method: 'POST',
                 headers: {
                     'Authorization': `Bearer ${token}`

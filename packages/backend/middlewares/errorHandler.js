@@ -10,7 +10,7 @@ export const errorHandler = (err, req, res, next) => {
       stack: err.stack
     });
   } else {
-
+    // Producción
     if (err.isOperational) {
       res.status(err.statusCode).json({
         status: err.status,

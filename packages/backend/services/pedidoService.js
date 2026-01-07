@@ -69,88 +69,88 @@ export class PedidoService {
     //------------------------------------
 
     async crearPedido(data, currentUserId, currentUserTipo) {
-        try {
-            const { itemsPedidos, moneda, direccionEntrega } = data;
-            const comprador = await this.usuarioRepository.findById(currentUserId);
+    try {
+        const { itemsPedidos, moneda, direccionEntrega } = data;
+        const comprador = await this.usuarioRepository.findById(currentUserId);
 
-            if (!comprador) {
-                throw new ErrorUsuarioNoEncontrado(currentUserId);
-            }
-            if (!itemsPedidos || itemsPedidos.length === 0) {
-                throw new ErrorPedidoVacio();
-            }
-
-            const { itemsValidados, vendedorId } = await this.validarYPrepararItems(itemsPedidos);
-
-            await this.ejecutarReduccionStock(itemsValidados);
-
-            const nuevoPedido = new Pedido({
-                comprador: currentUserId,
-                itemsPedidos: itemsValidados,
-                moneda: moneda,
-                direccionEntrega: direccionEntrega
-            });
-
-            const pedidoGuardado = await this.pedidoRepository.save(nuevoPedido);
-
-            await this.enviarNotificacionVendedorYComprador(vendedorId, comprador, pedidoGuardado);
-
-            return PedidoDTO.from(pedidoGuardado);
-
-        } catch (error) {
-            console.error('Error en crearPedido:', error.message);
-            throw error;
+        if (!comprador) {
+            throw new ErrorUsuarioNoEncontrado(currentUserId);
         }
-    }
-
-    async validarYPrepararItems(itemsPedidos) {
         if (!itemsPedidos || itemsPedidos.length === 0) {
             throw new ErrorPedidoVacio();
         }
 
-        const itemsValidados = [];
-        let vendedorId = null;
+        const { itemsValidados, vendedorId } = await this.validarYPrepararItems(itemsPedidos);
 
-        for (let i = 0; i < itemsPedidos.length; i++) {
-            const item = itemsPedidos[i];
+        await this.ejecutarReduccionStock(itemsValidados);
 
-            const producto = await this.productoRepository.findById(item.productoId);
+        const nuevoPedido = new Pedido({
+            comprador: currentUserId,
+            itemsPedidos: itemsValidados,
+            moneda: moneda,
+            direccionEntrega: direccionEntrega
+        });
 
-            if (!producto) {
-                const nombreProducto = item.titulo || item.productoId;
-                throw new ErrorProductoNoEncontrado(item.productoId, nombreProducto);
-            }
+        const pedidoGuardado = await this.pedidoRepository.save(nuevoPedido);
 
-            if (i === 0) {
-                vendedorId = producto.vendedor.toString();
-            } else {
-                if (producto.vendedor.toString() !== vendedorId) {
-                    throw new Error(
-                        `Todos los productos de un envio deben ser del mismo vendedor. ` +
-                        `Producto "${producto.titulo}" pertenece a un vendedor diferente.`
-                    );
-                }
-            }
+        await this.enviarNotificacionVendedorYComprador(vendedorId, comprador, pedidoGuardado);
 
-            const stockDisponible = producto.estaDisponible
-                ? producto.estaDisponible(item.cantidad)
-                : producto.stock >= item.cantidad;
+        return PedidoDTO.from(pedidoGuardado);
 
-            if (!stockDisponible) {
-                throw new ErrorProductoNoDisponible( producto.titulo, producto.stock, item.cantidad);
-            }
+    } catch (error) {
+        console.error('Error en crearPedido:', error.message);
+        throw error; 
+    }
+}
 
-            const itemPedido = new ItemPedido(
-                producto._id,
-                item.cantidad,
-                producto.precio
-            );
+    async validarYPrepararItems(itemsPedidos) {
+    if (!itemsPedidos || itemsPedidos.length === 0) {
+        throw new ErrorPedidoVacio();
+    }
 
-            itemsValidados.push(itemPedido);
+    const itemsValidados = [];
+    let vendedorId = null;
+
+    for (let i = 0; i < itemsPedidos.length; i++) {
+        const item = itemsPedidos[i];
+        
+        const producto = await this.productoRepository.findById(item.productoId);
+        
+         if (!producto) {
+            const nombreProducto = item.titulo || item.productoId;
+            throw new ErrorProductoNoEncontrado(item.productoId, nombreProducto);
         }
 
-        return { itemsValidados, vendedorId };
+        if (i === 0) {
+            vendedorId = producto.vendedor.toString();
+        } else {
+            if (producto.vendedor.toString() !== vendedorId) {
+                throw new Error(
+                    `Todos los productos de un envio deben ser del mismo vendedor. ` +
+                    `Producto "${producto.titulo}" pertenece a un vendedor diferente.`
+                );
+            }
+        }
+
+        const stockDisponible = producto.estaDisponible
+            ? producto.estaDisponible(item.cantidad)
+            : producto.stock >= item.cantidad;
+
+        if (!stockDisponible) {
+              throw new ErrorProductoNoDisponible( producto.titulo, producto.stock, item.cantidad);
+        }
+
+        const itemPedido = new ItemPedido(
+            producto._id,
+            item.cantidad,
+            producto.precio
+        );
+
+        itemsValidados.push(itemPedido);
     }
+
+    return { itemsValidados, vendedorId };
+}
 
     async ejecutarReduccionStock(itemsValidados) {
         try {
@@ -164,23 +164,23 @@ export class PedidoService {
     }
 
     async enviarNotificacionVendedorYComprador(vendedorId, comprador, pedidoGuardado) {
-
-        try {
-            const vendedor = await this.usuarioRepository.findById(vendedorId);
-
-            if (!vendedor) {
-                console.error('Vendedor no encontrado');
-                return;
-            }
-
-            await this.notificacionService.crearNotificacionInterna(vendedor, pedidoGuardado);
-
-            await this.notificacionService.crearNotificacionInterna(comprador, pedidoGuardado);
-
-        } catch (notificacionError) {
-            console.error("Error creando notificaciones:", notificacionError);
+    
+    try {
+        const vendedor = await this.usuarioRepository.findById(vendedorId);
+        
+        if (!vendedor) {
+            console.error('Vendedor no encontrado');
+            return;
         }
+
+        await this.notificacionService.crearNotificacionInterna(vendedor, pedidoGuardado);
+        
+        await this.notificacionService.crearNotificacionInterna(comprador, pedidoGuardado);
+        
+    } catch (notificacionError) {
+        console.error("Error creando notificaciones:", notificacionError);
     }
+}
 
     //------------------------------------
 
@@ -310,6 +310,10 @@ export class PedidoService {
         const esVendedor = currentUserId.toString() === vendedor._id.toString();
         const esAdmin = currentUserTipo === TipoUsuario.ADMIN;
 
+        if (!esVendedor && !esAdmin) {
+            throw new accesoARecursoAjeno("No tienes permiso para cambiar el estado de este pedido.");
+        }
+
         const estadosValidos = Object.values(EstadoPedido);
         if (!estadosValidos.includes(nuevoEstado)) {
             throw new Error(`Estado inválido. Debe ser uno de: ${estadosValidos.join(', ')}`);
@@ -341,16 +345,12 @@ export class PedidoService {
                 comprador,
                 pedidoActualizado
             );
-            await this.notificacionService.crearNotificacionInterna(
-                vendedor,
-                pedidoActualizado
-            );
         } catch (error) {
             console.error("Error al notificar cambio de estado:", error);
         }
 
         return PedidoDTO.from(pedidoActualizado);
-    }
+}
 
     async marcarComoEnviado(pedidoId, vendedorId, currentUserId, currentUserTipo) {
 

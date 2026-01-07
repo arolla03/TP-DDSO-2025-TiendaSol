@@ -10,7 +10,7 @@ const PathPedido = "/pedidos";
 export default function PedidoRoutes(getController) {
     const controller = getController(PedidoController);
 
-
+    // Conseguir todos los pedidos propios
     router.get(
         `${PathPedido}/mis-pedidos`,
         autenticarToken, verificarRol([TipoUsuario.VENDEDOR, TipoUsuario.COMPRADOR]),
@@ -70,7 +70,7 @@ export default function PedidoRoutes(getController) {
     router.patch(
         `${PathPedido}/:id/estado`,
         zodValidator(controller.schemas.actualizarEstadoPedido, "body"),
-        autenticarToken , verificarRol([TipoUsuario.ADMIN, TipoUsuario.VENDEDOR, TipoUsuario.COMPRADOR]),
+        autenticarToken , verificarRol([TipoUsuario.ADMIN, TipoUsuario.VENDEDOR]),
         async (req, res, next) => {
             await controller.actualizarEstadoPedido(req, res, next);
         }

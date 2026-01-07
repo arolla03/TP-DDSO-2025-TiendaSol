@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { ChevronDown, Edit, XCircle } from "lucide-react";
 import { useUsuario } from "../../context/UsuarioContext";
 import ItemPedidoDetalle from "./ItemPedidoDetalle";
-import { cambiarEstadoPedido } from "../../services/Pedido.service";
+import { cancelarPedido, cambiarEstadoPedido} from "../../services/Pedido.service";
 import Swal from "sweetalert2";
 
 const PedidosDetalle = ({ pedido, onPedidoActualizado },) => {
@@ -26,17 +26,27 @@ const PedidosDetalle = ({ pedido, onPedidoActualizado },) => {
     const estadoFinal = esComprador ? 'CANCELADO' : estadoSeleccionado;
 
     try {
-        await cambiarEstadoPedido(pedido.id, estadoFinal);
-        
-        await Swal.fire({
-            title: estadoFinal === 'CANCELADO' ? "Pedido cancelado" : "Estado actualizado",
-            text: estadoFinal === 'CANCELADO' 
-                ? "El pedido ha sido cancelado correctamente."
-                : `El pedido ahora está en estado: ${estadoFinal}`,
-            icon: "success",
-            confirmButtonText: "Aceptar",
-            confirmButtonColor: '#EAB308'
-        });
+        if (estadoFinal === 'CANCELADO') {
+            await cancelarPedido(pedido.id);
+            
+            await Swal.fire({
+                title: "Pedido cancelado",
+                text: "El pedido ha sido cancelado correctamente.",
+                icon: "success",
+                confirmButtonText: "Aceptar",
+                confirmButtonColor: '#EAB308'
+            });
+        } else {
+            await cambiarEstadoPedido(pedido.id, estadoFinal);
+            
+            await Swal.fire({
+                title: "Estado actualizado",
+                text: `El pedido ahora está en estado: ${estadoFinal}`,
+                icon: "success",
+                confirmButtonText: "Aceptar",
+                confirmButtonColor: '#EAB308'
+            });
+        }
 
         setModalEstado(false);
 

@@ -4,7 +4,7 @@ export const usuarios = [
     email: "alvaro@example.com",
     telefono: "+5491122334455",
     tipo: "COMPRADOR",
-    fechaAlta: new Date("2025-03-10"),
+    fechaAlta: new Date("2025-02-10"),
     notificaciones: []
   },
   {
